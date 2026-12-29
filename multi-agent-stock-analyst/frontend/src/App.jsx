@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 
 import Register from "./pages/Register";
-import Login from "./pages/login";
+import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard";
 import Landing from "./pages/Landing";
 import FinancialAssistant from "./components/FinancialAssistant";
@@ -41,7 +41,7 @@ function App() {
     }
 
     // Login and registration navigation
-    if (page === "login") {
+    if (page === "Login") {
         return (
             <Login
                 onLogin={handleLogin}
@@ -62,7 +62,7 @@ function App() {
     // Landing / welcome page
     return (
         <Landing
-            onLogin={() => setPage("login")}
+            onLogin={() => setPage("Login")}
             onSignup={() => setPage("Register")}
         />
     );
