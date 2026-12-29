@@ -42,7 +42,6 @@ pytz==2026.6
 PyYAML==6.0.3
 requests==2.34.2
 rsa==4.9.1
-scikit-learn==1.6.1
 scipy==1.15.3
 six==1.17.0
 soupsieve==2.10
