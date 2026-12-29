@@ -24,17 +24,18 @@ app.include_router(report_history_router)
 # Create database tables
 Base.metadata.create_all(bind=engine)
 # Allow React frontend to communicate with FastAPI
+
 app.add_middleware(
     CORSMiddleware,
-   allow_origins=[
-    "http://localhost:5173",
-    "https://ai-powered-multi-agent-system-for-market-analysis-8xbw368rz.vercel.app",
-    "https://ai-powered-multi-agent-system-for-market-analysis-kd7hce0r0.vercel.app"
+    allow_origins=[
+        "http://localhost:5173",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 # Register routes
 app.include_router(router)
 app.include_router(finance_router)
