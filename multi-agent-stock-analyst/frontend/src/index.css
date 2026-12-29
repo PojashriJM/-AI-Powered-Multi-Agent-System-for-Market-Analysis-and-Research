@@ -737,3 +737,15 @@ body {
 .welcome-divider::after {
     background: var(--border-color);
 }
+.google-login-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.google-login-section p {
+    font-size: 14px;
+    color: #64748b;
+}

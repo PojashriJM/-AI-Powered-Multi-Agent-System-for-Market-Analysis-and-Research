@@ -14,6 +14,7 @@ import {
     ComposedChart,
     Bar
 } from "recharts";
+const API_URL = import.meta.env.VITE_API_URL;
 const TechnicalAnalysis = ({ token }) => {
     const chart = useChartLayout();
     const [ticker, setTicker] = useState("RELIANCE");
@@ -33,7 +34,7 @@ const TechnicalAnalysis = ({ token }) => {
             setError("");
             setData(null);
             const response = await axios.get(
-                `http://127.0.0.1:8000/technical/analyze/${encodeURIComponent(ticker.trim())}`,
+                `${API_URL}/technical/analyze/${encodeURIComponent(ticker.trim())}`,
                 {
                     params: {
                         period: period,

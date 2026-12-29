@@ -9,7 +9,7 @@ import {
     Tooltip,
     ResponsiveContainer
 } from "recharts";
-
+const API_URL = import.meta.env.VITE_API_URL;
 const RiskAnalysis = ({ token }) => {
     const [ticker, setTicker] = useState("RELIANCE");
     const [market, setMarket] = useState("NSE");
@@ -38,7 +38,7 @@ const RiskAnalysis = ({ token }) => {
             }
 
             const response = await axios.get(
-                `http://127.0.0.1:8000/risk/analyze/${encodeURIComponent(ticker.trim())}`,
+                `${API_URL}/risk/analyze/${encodeURIComponent(ticker.trim())}`,
                 {
                     params: params,
                     headers: { Authorization: `Bearer ${token}` }

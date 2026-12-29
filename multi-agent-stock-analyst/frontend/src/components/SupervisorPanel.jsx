@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-
+const API_URL = import.meta.env.VITE_API_URL;
 const EXAMPLES = [
     "Analyze Infosys stock and provide its financial performance, technical indicators, and recent news.",
     "Analyze TCS stock with fundamental analysis and recent news.",
@@ -39,7 +39,7 @@ const SupervisorPanel = ({ token }) => {
             }
 
             const response = await axios.post(
-                "http://127.0.0.1:8000/supervisor/analyze",
+                `${API_URL}/supervisor/analyze`,
                 body,
                 {
                     headers: { Authorization: `Bearer ${token}` },

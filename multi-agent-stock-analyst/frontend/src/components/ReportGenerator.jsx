@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
 import ReportViewer from "./ReportViewer";
-
-const API = "http://127.0.0.1:8000";
+const API_URL = import.meta.env.VITE_API_URL;
+const API = `${API_URL}`;
 
 const EXAMPLES = [
     "Analyze Infosys stock and provide its financial performance, technical indicators, and recent news.",

@@ -1,12 +1,12 @@
 import { GoogleLogin } from "@react-oauth/google";
 import axios from "axios";
-
+const API_URL = import.meta.env.VITE_API_URL;
 function GoogleLoginButton({ onLogin }) {
 
   const handleSuccess = async (response) => {
     try {
       const result = await axios.post(
-        "http://127.0.0.1:8000/auth/google",
+        `${API_URL}/auth/google`,
         {
           credential: response.credential
         }

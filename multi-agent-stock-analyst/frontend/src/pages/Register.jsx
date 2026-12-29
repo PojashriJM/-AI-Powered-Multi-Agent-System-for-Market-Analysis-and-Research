@@ -1,8 +1,8 @@
 
 import { useState } from "react";
 import axios from "axios";
-
-function Register({ onBack }) {
+import GoogleLoginButton from "../components/GoogleLogin";
+function Register({ onLogin, onBack }) {
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -25,7 +25,7 @@ function Register({ onBack }) {
 
         try {
             await axios.post(
-                "http://127.0.0.1:8000/auth/register",
+    `${import.meta.env.VITE_API_URL}/auth/register`,
                 {
                     full_name: fullName,
                     email,
@@ -142,7 +142,11 @@ function Register({ onBack }) {
                         >
                             Back to Welcome
                         </button>
+                        <div className="google-login-section">
+    <p>Or sign up with</p>
 
+    <GoogleLoginButton onLogin={onLogin} />
+</div>
                     </form>
 
                     {error && (

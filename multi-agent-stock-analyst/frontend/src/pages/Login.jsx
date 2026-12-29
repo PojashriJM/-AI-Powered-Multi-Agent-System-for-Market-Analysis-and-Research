@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import axios from "axios";
-
+import GoogleLoginButton from "../components/GoogleLogin";
 function Login({ onLogin, onBack }) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -15,7 +15,7 @@ function Login({ onLogin, onBack }) {
 
         try {
             const response = await axios.post(
-                "http://127.0.0.1:8000/auth/login",
+                `${import.meta.env.VITE_API_URL}/auth/login`,
                 {
                     email,
                     password
@@ -111,7 +111,11 @@ function Login({ onLogin, onBack }) {
                         >
                             Back to Welcome
                         </button>
+                        <div className="google-login-section">
+    <p>Or continue with</p>
 
+    <GoogleLoginButton onLogin={onLogin} />
+</div>
                     </form>
 
                     {error && (
@@ -119,7 +123,7 @@ function Login({ onLogin, onBack }) {
                             {error}
                         </p>
                     )}
-
+                    
                     <p className="login-footer">
                         AI-Powered Multi-Agent System
                         <br />

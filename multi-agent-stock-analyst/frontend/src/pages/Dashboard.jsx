@@ -20,6 +20,7 @@ import SupervisorPanel from "../components/SupervisorPanel";
 import ReportGenerator from "../components/ReportGenerator";
 import ReportHistory from "../components/ReportHistory";
 import "../charts-mobile.css";
+const API_URL = import.meta.env.VITE_API_URL;
 const PERIOD_OPTIONS = [
     ["1mo", "1 Month"],
     ["3mo", "3 Months"],
@@ -87,7 +88,7 @@ function Dashboard({ token, onLogout, onCompanySelected }) {
         const fetchProfile = async () => {
             try {
                 const response = await axios.get(
-                    "http://127.0.0.1:8000/auth/me",
+                    `${API_URL}/auth/me`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
@@ -142,7 +143,7 @@ function Dashboard({ token, onLogout, onCompanySelected }) {
 
             // Fetch current stock information
             const stockResponse = await axios.get(
-                `http://127.0.0.1:8000/finance/stock/${encodeURIComponent(selectedTicker)}`,
+                `${API_URL}/finance/stock/${encodeURIComponent(selectedTicker)}`,
                 {
                     params: { market: selectedMarket },
                     headers
@@ -151,7 +152,7 @@ function Dashboard({ token, onLogout, onCompanySelected }) {
 
             // Fetch historical stock information
             const historyResponse = await axios.get(
-                `http://127.0.0.1:8000/finance/history/${encodeURIComponent(selectedTicker)}`,
+                `${API_URL}/finance/history/${encodeURIComponent(selectedTicker)}`,
                 {
                     params: {
                         period: period,
@@ -166,7 +167,7 @@ function Dashboard({ token, onLogout, onCompanySelected }) {
 
             // OHLCV table data (market added so it matches the chart)
             const ohlcvResponse = await axios.get(
-                `http://127.0.0.1:8000/finance/history/${encodeURIComponent(selectedTicker)}`,
+                `${API_URL}/finance/history/${encodeURIComponent(selectedTicker)}`,
                 {
                     params: {
                         period: ohlcvPeriod,
@@ -211,7 +212,7 @@ function Dashboard({ token, onLogout, onCompanySelected }) {
             };
 
             const response = await axios.get(
-                `http://127.0.0.1:8000/finance/company/${encodeURIComponent(selectedTicker)}/profile`,
+                `${API_URL}/finance/company/${encodeURIComponent(selectedTicker)}/profile`,
                 {
                     params: { market: selectedMarket },
                     headers
@@ -264,7 +265,7 @@ function Dashboard({ token, onLogout, onCompanySelected }) {
             };
 
             const response = await axios.get(
-                `http://127.0.0.1:8000/finance/company/${encodeURIComponent(selectedTicker)}/financials`,
+                `${API_URL}/finance/company/${encodeURIComponent(selectedTicker)}/financials`,
                 {
                     params: {
                         period: selectedPeriod,
@@ -306,7 +307,7 @@ function Dashboard({ token, onLogout, onCompanySelected }) {
             };
 
             const response = await axios.get(
-                `http://127.0.0.1:8000/finance/history/${encodeURIComponent(ticker.trim())}`,
+                `${API_URL}/finance/history/${encodeURIComponent(ticker.trim())}`,
                 {
                     params: {
                         period: selectedPeriod,
@@ -343,7 +344,7 @@ function Dashboard({ token, onLogout, onCompanySelected }) {
             };
 
             const response = await axios.post(
-                "http://127.0.0.1:8000/watchlist/add",
+                `${API_URL}/watchlist/add`,
                 {
                     ticker: historyData.ticker
                 },

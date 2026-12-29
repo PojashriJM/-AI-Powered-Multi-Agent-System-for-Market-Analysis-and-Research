@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 
 const FILTERS = ["All", "Positive", "Negative", "Neutral", "Official"];
-
+const API_URL = import.meta.env.VITE_API_URL;
 const NewsSentiment = ({ token }) => {
     const [ticker, setTicker] = useState("RELIANCE");
     const [market, setMarket] = useState("NSE");
@@ -25,7 +25,7 @@ const NewsSentiment = ({ token }) => {
             setFilter("All");
 
             const response = await axios.get(
-                `http://127.0.0.1:8000/news/analyze/${encodeURIComponent(ticker.trim())}`,
+                `${API_URL}/news/analyze/${encodeURIComponent(ticker.trim())}`,
                 {
                     params: { market: market, limit: 15 },
                     headers: { Authorization: `Bearer ${token}` }

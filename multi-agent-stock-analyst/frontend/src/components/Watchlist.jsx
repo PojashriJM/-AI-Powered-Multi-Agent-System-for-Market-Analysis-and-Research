@@ -11,7 +11,7 @@ import {
   ResponsiveContainer
 } from "recharts";
 import "./Watchlist.css";
-
+const API_URL = import.meta.env.VITE_API_URL;
 const LINE_COLORS = [
   "#2563eb", "#dc2626", "#16a34a", "#9333ea",
   "#ea580c", "#0891b2", "#be185d", "#65a30d"
@@ -39,7 +39,7 @@ function Watchlist({ token }) {
   const fetchWatchlist = async () => {
     try {
       const response = await axios.get(
-        "http://127.0.0.1:8000/watchlist/",
+        `${API_URL}/watchlist/`,
         { headers }
       );
       setStocks(response.data);
@@ -68,7 +68,7 @@ function Watchlist({ token }) {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/watchlist/add",
+        `${API_URL}/watchlist/add`,
         { ticker: ticker.trim().toUpperCase() },
         { headers }
       );
@@ -89,7 +89,7 @@ function Watchlist({ token }) {
   const handleRemove = async (stock) => {
     try {
       await axios.delete(
-        `http://127.0.0.1:8000/watchlist/${stock.id}`,
+        `${API_URL}/watchlist/${stock.id}`,
         { headers }
       );
 
@@ -127,7 +127,7 @@ function Watchlist({ token }) {
       setForecastData(null);
 
       const response = await axios.get(
-        "http://127.0.0.1:8000/watchlist/forecast",
+        `${API_URL}/watchlist/forecast`,
         {
           params: { tickers: selected.join(",") },
           headers
