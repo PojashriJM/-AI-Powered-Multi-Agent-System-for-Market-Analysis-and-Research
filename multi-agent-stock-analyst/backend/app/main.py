@@ -28,7 +28,8 @@ app.add_middleware(
     CORSMiddleware,
    allow_origins=[
     "http://localhost:5173",
-    "https://ai-powered-multi-agent-system-for-market-analysis-8xbw368rz.vercel.app"
+    "https://ai-powered-multi-agent-system-for-market-analysis-8xbw368rz.vercel.app",
+    "https://ai-powered-multi-agent-system-for-market-analysis-kd7hce0r0.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
