@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app/main.py": {
+      "excludeFiles": "Data/cleaned/cleaned_nse_top100.csv"
+    }
+  }
+}
